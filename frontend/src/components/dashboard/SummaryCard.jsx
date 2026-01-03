@@ -1,0 +1,17 @@
+const SummaryCard = ({ icon, text, number, color }) => {
+    return (
+        <div className="rounded-lg flex bg-white shadow-md">
+            <div
+                className={`text-3xl flex justify-center items-center ${color} text-white px-6 rounded-l-lg`}
+            >
+                {icon}
+            </div>
+            <div className="pl-4 py-4">
+                <p className="text-lg font-semibold text-gray-700">{text}</p>
+                <p className="text-xl font-bold text-gray-900">{number}</p>
+            </div>
+        </div>
+    );
+};
+
+export default SummaryCard;
