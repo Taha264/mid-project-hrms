@@ -2,12 +2,16 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import DataTable from "react-data-table-component";
+import { useAuth } from "../../context/authContext";
 
 const EmployeeList = () => {
     const [employees, setEmployees] = useState([]);
     const [empLoading, setEmpLoading] = useState(false);
     const [filteredEmployees, setFilteredEmployees] = useState([]);
     const navigate = useNavigate();
+    const { user } = useAuth();
+
+    const baseRoute = user?.role === 'hr' ? '/hr-dashboard' : '/admin-dashboard';
 
     const handleDelete = async (id) => {
         const confirm = window.confirm("Are you sure you want to delete this employee?");
@@ -83,13 +87,13 @@ const EmployeeList = () => {
                     action: (
                         <div className="flex space-x-2">
                             <Link
-                                to={`/admin-dashboard/employees/${emp._id}`}
+                                to={`${baseRoute}/employees/${emp._id}`}
                                 className="px-3 py-1 bg-teal-600 text-white rounded hover:bg-teal-700 transition"
                             >
                                 View
                             </Link>
                             <Link
-                                to={`/admin-dashboard/employees/edit/${emp._id}`}
+                                to={`${baseRoute}/employees/edit/${emp._id}`}
                                 className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
                             >
                                 Edit
@@ -139,7 +143,7 @@ const EmployeeList = () => {
                     onChange={filterEmployees}
                 />
                 <Link
-                    to="/admin-dashboard/add-employee"
+                    to={`${baseRoute}/add-employee`}
                     className="px-4 py-2 bg-teal-600 rounded-md text-white hover:bg-teal-700 transition"
                 >
                     Add New Employee

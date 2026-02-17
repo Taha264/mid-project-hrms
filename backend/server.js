@@ -9,6 +9,7 @@ import departmentRouter from './routes/department.js';
 import employeeRouter from './routes/employee.js';
 import leaveRouter from './routes/leave.js';
 import dashboardRouter from './routes/dashboard.js';
+import hrRouter from './routes/hr.js';
 
 dotenv.config();
 
@@ -49,6 +50,7 @@ app.use('/api/department', departmentRouter);
 app.use('/api/employee', employeeRouter);
 app.use('/api/leave', leaveRouter);
 app.use('/api/dashboard', dashboardRouter);
+app.use('/api/hr', hrRouter);
 
 app.get('/', (req, res) => {
   res.send('HRMS Backend is running');

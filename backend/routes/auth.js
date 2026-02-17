@@ -1,6 +1,6 @@
 import express from 'express'
 import { login, verify } from '../controllers/authController.js'
-import verifyUser from '../middleware/authMiddleware.js'
+import { verifyUser } from '../middleware/authMiddleware.js'
 
 const router = express.Router()
 

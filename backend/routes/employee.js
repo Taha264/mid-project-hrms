@@ -1,5 +1,5 @@
 import express from 'express';
-import verifyUser from '../middleware/authMiddleware.js';
+import { verifyUser, verifyRole } from '../middleware/authMiddleware.js';
 import {
     addEmployee,
     getEmployees,
@@ -11,11 +11,11 @@ import {
 
 const router = express.Router();
 
-router.get('/', verifyUser, getEmployees);
-router.post('/add', verifyUser, addEmployee);
-router.get('/:id', verifyUser, getEmployee);
-router.put('/:id', verifyUser, updateEmployee);
-router.delete('/:id', verifyUser, deleteEmployee);
+router.get('/', verifyUser, verifyRole(['admin', 'hr']), getEmployees);
+router.post('/add', verifyUser, verifyRole(['admin', 'hr']), addEmployee);
+router.get('/:id', verifyUser, verifyRole(['admin', 'hr']), getEmployee);
+router.put('/:id', verifyUser, verifyRole(['admin', 'hr']), updateEmployee);
+router.delete('/:id', verifyUser, verifyRole(['admin', 'hr']), deleteEmployee);
 router.get('/department/:id', verifyUser, fetchEmployeesByDepId);
 
 export default router;

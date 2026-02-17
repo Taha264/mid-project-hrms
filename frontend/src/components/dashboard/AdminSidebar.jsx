@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { AdminSidebar } from "../../utils/AdminSidebar";
+import { FaBuilding, FaCalendarAlt, FaTachometerAlt, FaUsers } from "react-icons/fa";
 
 const AdminSidebarComponent = () => {
     return (
@@ -8,20 +8,57 @@ const AdminSidebarComponent = () => {
                 <h3 className="text-2xl font-pacific text-center">HRMS</h3>
             </div>
             <div className="px-4">
-                {AdminSidebar.map((item) => (
-                    <NavLink
-                        key={item.name}
-                        to={item.path}
-                        className={({ isActive }) =>
-                            `${isActive ? "bg-teal-500" : ""
-                            } flex items-center space-x-4 py-3 px-4 rounded hover:bg-teal-600 transition`
-                        }
-                        end
-                    >
-                        <item.icon />
-                        <span>{item.name}</span>
-                    </NavLink>
-                ))}
+                <NavLink
+                    to="/admin-dashboard"
+                    className={({ isActive }) =>
+                        `${isActive ? "bg-teal-500" : ""
+                        } flex items-center space-x-4 py-3 px-4 rounded hover:bg-teal-600 transition`
+                    }
+                    end
+                >
+                    <FaTachometerAlt />
+                    <span>Dashboard</span>
+                </NavLink>
+                <NavLink
+                    to="/admin-dashboard/employees"
+                    className={({ isActive }) =>
+                        `${isActive ? "bg-teal-500" : ""
+                        } flex items-center space-x-4 py-3 px-4 rounded hover:bg-teal-600 transition`
+                    }
+                >
+                    <FaUsers />
+                    <span>Employee</span>
+                </NavLink>
+                <NavLink
+                    to="/admin-dashboard/departments"
+                    className={({ isActive }) =>
+                        `${isActive ? "bg-teal-500" : ""
+                        } flex items-center space-x-4 py-3 px-4 rounded hover:bg-teal-600 transition`
+                    }
+                >
+                    <FaBuilding />
+                    <span>Department</span>
+                </NavLink>
+                <NavLink
+                    to="/admin-dashboard/leaves"
+                    className={({ isActive }) =>
+                        `${isActive ? "bg-teal-500" : ""
+                        } flex items-center space-x-4 py-3 px-4 rounded hover:bg-teal-600 transition`
+                    }
+                >
+                    <FaCalendarAlt />
+                    <span>Leave</span>
+                </NavLink>
+                <NavLink
+                    to="/admin-dashboard/hr"
+                    className={({ isActive }) =>
+                        `${isActive ? "bg-teal-500" : ""
+                        } flex items-center space-x-4 py-3 px-4 rounded hover:bg-teal-600 transition`
+                    }
+                >
+                    <FaUsers />
+                    <span>HR</span>
+                </NavLink>
             </div>
         </div>
     );

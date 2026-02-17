@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/authContext";
 
 const AddEmployee = () => {
     const [departments, setDepartments] = useState([]);
@@ -39,6 +40,8 @@ const AddEmployee = () => {
         }
     };
 
+    const { user } = useAuth();
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
@@ -52,7 +55,11 @@ const AddEmployee = () => {
                 }
             );
             if (response.data.success) {
-                navigate("/admin-dashboard/employees");
+                if (user.role === 'hr') {
+                    navigate("/hr-dashboard/employees");
+                } else {
+                    navigate("/admin-dashboard/employees");
+                }
             }
         } catch (error) {
             if (error.response && !error.response.data.success) {
